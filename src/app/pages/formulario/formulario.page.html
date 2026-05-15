@@ -1,0 +1,77 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nuevo Aviso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <form [formGroup]="formulario">
+
+    <!-- Campo título -->
+    <ion-item>
+      <ion-input formControlName="titulo" label="Título" labelPlacement="floating"
+        placeholder="Ej: Perro perdido en sector norte">
+      </ion-input>
+    </ion-item>
+
+    <!-- Mensajes de validación del título -->
+    <div *ngIf="formulario.get('titulo')!.touched && formulario.get('titulo')!.invalid"
+      style="color: red; font-size: 12px; padding: 4px 16px;">
+      <span *ngIf="formulario.get('titulo')!.errors?.['required']">
+        El título es obligatorio.
+      </span>
+      <span *ngIf="formulario.get('titulo')!.errors?.['minlength']">
+        El título debe tener al menos 5 caracteres.
+      </span>
+      <span *ngIf="formulario.get('titulo')!.errors?.['soloNumeros']">
+        El título no puede contener solo números.
+      </span>
+    </div>
+
+    <!-- Campo descripción -->
+    <ion-item>
+      <ion-textarea formControlName="descripcion" label="Descripción" labelPlacement="floating"
+        placeholder="Describe el aviso con detalle..." rows="4">
+      </ion-textarea>
+    </ion-item>
+
+    <!-- Mensajes de validación de la descripción -->
+    <div *ngIf="formulario.get('descripcion')!.touched && formulario.get('descripcion')!.invalid"
+      style="color: red; font-size: 12px; padding: 4px 16px;">
+      <span *ngIf="formulario.get('descripcion')!.errors?.['required']">
+        La descripción es obligatoria.
+      </span>
+      <span *ngIf="formulario.get('descripcion')!.errors?.['minlength']">
+        La descripción debe tener al menos 20 caracteres.
+      </span>
+      <span *ngIf="formulario.get('descripcion')!.errors?.['soloNumeros']">
+        La descripción no puede contener solo números.
+      </span>
+    </div>
+
+    <!-- Botón cámara -->
+    <div style="padding: 16px;">
+      <ion-button expand="block" color="secondary" (click)="tomarFoto()">
+        Tomar foto
+      </ion-button>
+    </div>
+
+    <!-- Vista previa de la foto -->
+    <div *ngIf="fotoPrevia" style="padding: 0 16px 16px;">
+      <ion-img [src]="fotoPrevia" style="border-radius: 8px;"></ion-img>
+    </div>
+
+    <!-- Botón guardar -->
+    <div style="padding: 0 16px 16px;">
+      <ion-button expand="block" (click)="guardar()">
+        Publicar aviso
+      </ion-button>
+    </div>
+
+  </form>
+
+</ion-content>

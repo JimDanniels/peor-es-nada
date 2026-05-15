@@ -1,0 +1,12 @@
+<ion-item>
+  <ion-img *ngIf="aviso.foto" [src]="aviso.foto" slot="start" style="width: 60px; height: 60px; object-fit: cover;">
+  </ion-img>
+  <ion-label>
+    <h2>{{ aviso.titulo }}</h2>
+    <p>{{ aviso.descripcion }}</p>
+    <p>{{ aviso.fecha | date:'dd \'de\' MMMM \'de\' yyyy' : '' : 'es' }}</p>
+  </ion-label>
+  <ion-button slot="end" color="danger" (click)="onEliminar()">
+    Eliminar
+  </ion-button>
+</ion-item>

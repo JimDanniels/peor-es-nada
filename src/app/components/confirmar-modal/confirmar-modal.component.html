@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Confirmar eliminación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <p style="text-align: center; margin: 2rem 0;">
+    ¿Estás seguro que deseas eliminar este aviso?
+  </p>
+
+  <div style="display: flex; gap: 16px; padding: 0 16px;">
+    <ion-button expand="block" color="danger" (click)="confirmar()" style="flex: 1;">
+      Sí, eliminar
+    </ion-button>
+    <ion-button expand="block" color="medium" (click)="cancelar()" style="flex: 1;">
+      Cancelar
+    </ion-button>
+  </div>
+
+</ion-content>

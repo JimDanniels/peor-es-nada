@@ -1,20 +1,23 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Avisos Comunitarios</ion-title>
+    <ion-button slot="end" (click)="irAFormulario()">
+      + Nuevo
+    </ion-button>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <!-- Mensaje cuando no hay avisos -->
+  <div *ngIf="avisos.length === 0" style="text-align:center; padding: 2rem;">
+    <p>No hay avisos publicados aún.</p>
   </div>
+
+  <!-- Lista de avisos usando el componente hijo -->
+  <ion-list *ngIf="avisos.length > 0">
+    <app-aviso-card *ngFor="let aviso of avisos" [aviso]="aviso" (eliminar)="eliminarAviso($event)">
+    </app-aviso-card>
+  </ion-list>
+
 </ion-content>
